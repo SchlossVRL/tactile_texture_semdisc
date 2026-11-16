@@ -389,7 +389,7 @@ var jsPsychTextureBarChoice = (function (jspsych) {
       line-height:1.4;
       flex-shrink:0;
     ">
-      Please put your finger on the start dot. You may now feel the textures.
+      Please put your finger on the start dot. You may now touch the textures.
       <br>
       <span style="font-size:18px;">
         [Experimenter: provide the target concept after they have touched both textures]

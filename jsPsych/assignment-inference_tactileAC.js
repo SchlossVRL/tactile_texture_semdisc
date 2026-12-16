@@ -1,5 +1,5 @@
 /* 
-Assignment inference task: 2 bars for color as perceptual cue
+Assignment inference task: 2 bars for tactile textures as perceptual cue
 
 Brief description of task: Experimenters see one concept word displayed at the top of the screen and two bars in the plot below. 
 They use the display to set up the tactile experiment trials, and ask the participant to make a judgement about which texture bar represents the target concept for a given trial.

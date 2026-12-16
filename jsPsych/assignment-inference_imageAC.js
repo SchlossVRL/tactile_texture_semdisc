@@ -1,5 +1,5 @@
 /* 
-Assignment inference task: 2 bars for color as perceptual cue
+Assignment inference task: 2 bars for visual texture images as perceptual cue
 
 Brief description of task: Participants see one concept word displayed at the top of the screen and two bars in the plot below.
 They must make a keyboard response to indicate which bar they believe represents the target concept.
@@ -95,11 +95,11 @@ var jsPsychBarImageChoice = (function (jspsych) {
       // --- Randomized heights (used for vertical scaling) ---
       const left_height = this.jsPsych.randomization.randomInt(
         trial.left_height_range[0],
-        trial.left_height_range[1]
+        trial.left_height_range[1],
       );
       const right_height = this.jsPsych.randomization.randomInt(
         trial.right_height_range[0],
-        trial.right_height_range[1]
+        trial.right_height_range[1],
       );
 
       const left_jitter = Math.round((Math.random() * 2 - 1) * trial.jitter);

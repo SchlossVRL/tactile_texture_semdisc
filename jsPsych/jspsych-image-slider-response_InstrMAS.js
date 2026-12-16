@@ -229,7 +229,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
         // create container with slider and labels
         var slider_container = document.createElement("div");
         slider_container.classList.add(
-          "jspsych-image-slider-response-container"
+          "jspsych-image-slider-response-container",
         );
         slider_container.style.position = "relative";
         slider_container.style.margin = "0 auto 3em auto";
@@ -276,7 +276,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
         //content_wrapper.insertBefore(canvas, content_wrapper.firstElementChild);
         content_wrapper.insertBefore(
           slider_container,
-          canvas.nextElementSibling
+          canvas.nextElementSibling,
         );
 
         // add content wrapper div to screen and draw image on canvas
@@ -301,7 +301,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
         submit_btn.innerHTML = trial.button_label;
         display_element.insertBefore(
           submit_btn,
-          display_element.nextElementSibling
+          display_element.nextElementSibling,
         );
       } else {
         html =
@@ -329,14 +329,18 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
         } else {
           html += "auto;";
         }
-          html += '">';
+        html += '">';
 
         // Add vertical lines
-        html += '<div class="slider-lines" style="position: absolute; width: 100%; height: 20px; display: flex; justify-content: space-between;">';
-        html += '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
-        html += '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
-        html += '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
-        html += '</div>';
+        html +=
+          '<div class="slider-lines" style="position: absolute; width: 100%; height: 20px; display: flex; justify-content: space-between;">';
+        html +=
+          '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
+        html +=
+          '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
+        html +=
+          '<div class="line" style="width: 2px; height: 20px; background-color: white;"></div>';
+        html += "</div>";
         html +=
           '<input type="range" class="jspsych-slider" value="' +
           trial.slider_start +
@@ -419,7 +423,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
       if (trial.require_movement) {
         const enable_button = () => {
           display_element.querySelector(
-            "#jspsych-image-slider-response-next"
+            "#jspsych-image-slider-response-next",
           ).disabled = false;
         };
         display_element
@@ -454,20 +458,20 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
           var endTime = performance.now();
           response.rt = Math.round(endTime - startTime);
           response.response = display_element.querySelector(
-            "#jspsych-image-slider-response-response"
+            "#jspsych-image-slider-response-response",
           ).valueAsNumber;
           if (trial.response_ends_trial) {
             end_trial();
           } else {
             display_element.querySelector(
-              "#jspsych-image-slider-response-next"
+              "#jspsych-image-slider-response-next",
             ).disabled = true;
           }
         });
       if (trial.stimulus_duration !== null) {
         this.jsPsych.pluginAPI.setTimeout(() => {
           display_element.querySelector(
-            "#jspsych-image-slider-response-stimulus"
+            "#jspsych-image-slider-response-stimulus",
           ).style.visibility = "hidden";
         }, trial.stimulus_duration);
       }
@@ -497,7 +501,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
       };
       const data = this.jsPsych.pluginAPI.mergeSimulationData(
         default_data,
-        simulation_options
+        simulation_options,
       );
       this.jsPsych.pluginAPI.ensureSimulationDataConsistency(trial, data);
       return data;
@@ -519,7 +523,7 @@ const jsPsychImageSliderResponseInstrMAS = (function (jspsych) {
         }, data.rt / 2);
         this.jsPsych.pluginAPI.clickTarget(
           display_element.querySelector("button"),
-          data.rt
+          data.rt,
         );
       }
     }

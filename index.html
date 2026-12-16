@@ -3,16 +3,21 @@
 
 <head>
     <title>My experiment</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
     <script src="jsPsych/jspsych.js"></script>
     <script src="jsPsych/plugin-html-button-response.js"></script>
     <script src="jsPsych/plugin-html-keyboard-response.js"></script>
-    <script src="jsPsych/assignment-inference_tactileAC.js"></script>
     <script src="jsPsych/plugin-fullscreen.js"></script>
     <script src="jsPsych/plugin-survey-text.js"></script>
     <script src="jsPsych/plugin-survey-multi-select.js"></script>
     <script src="https://unpkg.com/@jspsych/plugin-image-keyboard-response@1.1.3"></script>
     <script src="https://unpkg.com/@jspsych/plugin-preload@1.1.3"></script>
     <script src="https://unpkg.com/@jspsych-contrib/plugin-pipe"></script>
+    <script src="jsPsych/assignment-inference_colorZH.js"></script>
 
 
     <link href="jsPsych/jspsychMAS.css" rel="stylesheet" type="text/css">
@@ -21,8 +26,8 @@
 <body></body>
 <script>
     async function startExperiment() {
-        //Start jsPsych Experiment!!!
 
+        //Start jsPsych Experiment!!!
         function generateDirectionalPairs(pairs) {
             const combinations = [];
             for (let i = 0; i < pairs.length; i++) {
@@ -34,9 +39,7 @@
             return combinations;
         }
 
-
-
-        //Initiate jsPsych
+        //--INITIATE JSPSYCH--//
         var jsPsych = initJsPsych({
             on_finish: function () {
                 // Save data locally as CSV
@@ -44,8 +47,10 @@
             }
         });
 
-        /*const sona_id = jsPsych.data.getURLVariable('id');
-        var participant_id = jsPsych.randomization.randomID(10);
+        /*
+        // -- PARTICIPANT AND SESSION IDS -- // SONA
+        const sona_id = jsPsych.data.getURLVariable('id');
+        var participant_id = jsPsych.randomization.randomID(15);
         const filename = `${participant_id}.csv`;
 
         // Add it to every trial's data
@@ -54,91 +59,161 @@
             participant_id: participant_id
         });*/
 
+
+        // -- PARTICIPANT AND SESSION IDS -- // PROLIFIC
+        var subject_id = jsPsych.data.getURLVariable('PROLIFIC_PID');
+        var study_id = jsPsych.data.getURLVariable('STUDY_ID');
+        var session_id = jsPsych.data.getURLVariable('SESSION_ID');
+        var participant_id = jsPsych.randomization.randomID(15);
+        const filename = `${participant_id}.csv`;
+
+
+
+        /*
+        //const condition_num = await jsPsychPipe.getCondition("1jbBe679jhYH");
+
+        //Limit conditions run
+        //let original_condition = await jsPsychPipe.getCondition("1jbBe679jhYH");
+        //let condition_num = original_condition;
+
+        // Limit conditions run
+        /* if (condition_num <= 1) {
+            condition_num = 1;
+        } else if (condition_num <= 3) {
+            condition_num = 2;
+        } else if (condition_num <= 5) {
+            condition_num = 4;
+        } else {
+            condition_num = 7;
+        } */
+
+        // manually set condition to finish filling bins
+        //const condition_num = 8;
+        //const condition_num = "8"; // string instead of number
+
+        // Debug logs
+        //console.log("Original condition from DataPipe:", original_condition);
+        //console.log("Reassigned condition used in experiment:", condition_num);
+
+
+        // Add these IDs to every trial's saved data - PROLIFIC
+        jsPsych.data.addProperties({
+            subject_id: subject_id,
+            study_id: study_id,
+            session_id: session_id,
+            participant_id: participant_id,
+            //condition_num: condition_num
+        });
+
         //Create timeline
         let timeline = [];
 
+        // pilot 1: rCYVwVfTK2SF
+        // pilot 2: ysyOlZ7oJr0v
+        // pilot 3: o7ihb2G0tTDO
+        // Prolific: 1jbBe679jhYH
+        //4s lab pilot and testing: LYeRWKvt6wtY
+        //4s final SONA: FQCVmkIvUDB2
+        //4s Prolific: 7qqOqCG00Cpr
 
         //correct for data pipe
         const texture_cond = {
-            //"0": ['M53', 'P53', 'P0', 'F0', 'F24', 'G24'],
-            //"0": ['F75', 'M102', 'M53', 'G0', 'F53', 'F22'],
-            "0": ['P75', 'G24', 'M53', 'F24', 'P24', 'F0'],
-            "1": ['S24', 'S0', 'S22', 'G51', 'M24', 'P75'],
-            //"2": ['P22', 'G51', 'M53', 'G75', 'S22', 'P53'],
-            //"2": ['G22', 'P22', 'P53', 'M102', 'S75', 'M53'],
-            "2": ['M102', 'G22', 'P102', 'S75', 'F53', 'M51'],
-            "3": ['M53', 'M0', 'S51', 'M24', 'P0', 'P75'],
+
+            "0": ['M53', 'F102', 'S0', 'M51'],
+
+            "1": ['NBT_53_bars/D37.png', 'NBT_53_bars/D105.png', 'NBT_53_bars/D1.png', 'NBT_53_bars/D16.png'],
+
+            "2": ['NBT_53_bars/D75.png', 'NBT_53_bars/D48.png', 'NBT_53_bars/D51.png', 'NBT_53_bars/D57.png'],
+
+            "3": ['NBT_53_bars/D111.png', 'NBT_53_bars/D95.png', 'NBT_53_bars/D81.png', 'NBT_53_bars/D49.png'],
+
+            "4": ['NBT_53_bars/D74.png', 'NBT_53_bars/D17.png', 'NBT_53_bars/D77.png', 'NBT_53_bars/D95.png'],
+
+            "5": ['NBT_53_bars/D16.png', 'NBT_53_bars/D34.png', 'NBT_53_bars/D94.png', 'NBT_53_bars/D8.png'],
+
+            "6": ['NBT_53_bars/D48.png', 'NBT_53_bars/D4.png', 'NBT_53_bars/D8.png', 'NBT_53_bars/D85.png'],
+
+            "7": ['NBT_53_bars/D74.png', 'NBT_53_bars/D85.png', 'NBT_53_bars/D111.png', 'NBT_53_bars/D34.png'],
+
+            "8": ['NBT_53_bars/D18.png', 'NBT_53_bars/D75.png', 'NBT_53_bars/D64.png', 'NBT_53_bars/D68.png'],
+
+            "9": ['NBT_53_bars/D87.png', 'NBT_53_bars/D46.png', 'NBT_53_bars/D25.png', 'NBT_53_bars/D77.png'],
+
+            "10": ['NBT_53_bars/D26.png', 'NBT_53_bars/D53.png', 'NBT_53_bars/D84.png', 'NBT_53_bars/D65.png'],
+
+            "11": ['NBT_53_bars/D68.png', 'NBT_53_bars/D20.png', 'NBT_53_bars/D35.png', 'NBT_53_bars/D49.png'],
+
+            "12": ['NBT_53_bars/D77.png', 'NBT_53_bars/D111.png', 'NBT_53_bars/D26.png', 'NBT_53_bars/D4.png'],
+
+            "13": ['NBT_53_bars/D105.png', 'NBT_53_bars/D102.png', 'NBT_53_bars/D74.png', 'NBT_53_bars/D57.png'],
+
+            "14": ['img/triangle.png', 'img/square.png', 'img/circle.png', 'img/star.png'] // practice textures/check trials
+
         };
 
         const concept_cond = {
-            "0": ["frog", "lion"],
-            "1": ["corn", "eggplant"],
-            "2": ["evil", "peace"],
-            "3": ["comfort", "speed"]
+            "0": ["pants", "shoes", "dress", "shirt"],
+            "1": ["eggplant", "corn", "celery", "carrot"],
+            "2": ["hurricane", "sandstorm", "blizzard", "lightning"],
+            "3": ["peace", "greed", "evil", "love"],
+            "4": ["working", "leisure", "eating", "sleeping"],
+            "5": ["efficiency", "comfort", "speed", "reliability"],
+            "6": ["strawberry", "watermelon", "blueberry", "mango"],
+            "7": ["ocean", "sky", "field", "beach"],
+            "8": ["disgust", "angry", "sad", "happy"],
+            "9": ["beside", "above", "below", "far"],
+            "10": ["noon", "dusk", "day", "night"],
+            "11": ["fish", "bird", "bear", "lion"],
+            "12": ["airplane", "boat", "truck", "train"],
+            "13": ["grape", "banana", "peach", "cherry"],
+            "14": ["square", "circle", "triangle", "star"] // practice concepts/check trials
         };
+
+        //let concept_list = concept_cond[condition_num];
+        //concept_list = jsPsych.randomization.shuffle(concept_list);
+        //let texture_list = texture_cond[condition_num];
 
         // Set background color to gray //
         document.body.style.backgroundColor = "rgb(128,128,128)"
 
-        // Prompt for participant ID
-        var participant_id = prompt("Please enter the participant ID:");
-
-        // Ensure input is valid
-        if (!participant_id || isNaN(participant_id)) {
-            alert("Invalid participant ID! Please reload the page and enter a numeric ID.");
-            throw new Error("Invalid participant ID.");
-        }
-
-        // Calculate the condition index
-        var condition_index = parseInt(participant_id) % 4;
-
-        var subject_id = jsPsych.randomization.randomID(15);
-        const filename = `${subject_id}.csv`;
-
-        //ALL conditions
-        console.log("participant_id:", participant_id)
-        console.log("condition_index:", condition_index)
-        //condition_num = condition_index - 1;
-        condition_num = (parseInt(participant_id) - 1) % 4;
-        if (condition_num < 0) condition_num += 4;
-        console.log("condition_num:", condition_num)
-        concept_list = concept_cond[condition_num]
-        console.log("concept_list:", concept_list)
-        concept_list = jsPsych.randomization.shuffle(concept_list);
-        texture_list = jsPsych.randomization.shuffle(texture_cond[condition_num]);
-        console.log("texture_list:", texture_list)
-
-        concept_list = concept_cond[condition_num];
-        concept_list = jsPsych.randomization.shuffle(concept_list);
-
-        texture_list = texture_cond[condition_num];
-
-
-
-        jsPsych.data.addProperties({
-            subject_id: subject_id,
-            participant_id: participant_id,
-            condition_num: condition_num
-        });
-
+        // Preload (if you have images, add them here)
+        const preload = {
+            type: jsPsychPreload,
+            images: [
+                'NBT_53_bars/D8.png', 'NBT_53_bars/D16.png', 'NBT_53_bars/D105.png', 'NBT_53_bars/D4.png',
+                'NBT_53_bars/D37.png', 'NBT_53_bars/D105.png', 'NBT_53_bars/D1.png', 'NBT_53_bars/D16.png',
+                'NBT_53_bars/D75.png', 'NBT_53_bars/D48.png', 'NBT_53_bars/D51.png', 'NBT_53_bars/D57.png',
+                'NBT_53_bars/D111.png', 'NBT_53_bars/D95.png', 'NBT_53_bars/D81.png', 'NBT_53_bars/D49.png',
+                'NBT_53_bars/D74.png', 'NBT_53_bars/D17.png', 'NBT_53_bars/D77.png', 'NBT_53_bars/D95.png',
+                'NBT_53_bars/D16.png', 'NBT_53_bars/D34.png', 'NBT_53_bars/D94.png', 'NBT_53_bars/D8.png',
+                'NBT_53_bars/D48.png', 'NBT_53_bars/D4.png', 'NBT_53_bars/D8.png', 'NBT_53_bars/D85.png',
+                'NBT_53_bars/D74.png', 'NBT_53_bars/D85.png', 'NBT_53_bars/D111.png', 'NBT_53_bars/D34.png',
+                'NBT_53_bars/D18.png', 'NBT_53_bars/D75.png', 'NBT_53_bars/D64.png', 'NBT_53_bars/D68.png',
+                'NBT_53_bars/D87.png', 'NBT_53_bars/D46.png', 'NBT_53_bars/D25.png', 'NBT_53_bars/D77.png',
+                'NBT_53_bars/D26.png', 'NBT_53_bars/D53.png', 'NBT_53_bars/D84.png', 'NBT_53_bars/D65.png',
+                'NBT_53_bars/D68.png', 'NBT_53_bars/D20.png', 'NBT_53_bars/D35.png', 'NBT_53_bars/D49.png',
+                'NBT_53_bars/D77.png', 'NBT_53_bars/D111.png', 'NBT_53_bars/D26.png', 'NBT_53_bars/D4.png',
+                'NBT_53_bars/D105.png', 'NBT_53_bars/D102.png', 'NBT_53_bars/D74.png', 'NBT_53_bars/D57.png',
+                'img/triangle.png', 'img/square.png', 'img/circle.png', 'img/star.png'
+            ]
+        };
+        timeline.push(preload);
 
         //var participant_id = jsPsych.data.getURLVariable('participant_id') || Math.floor(Math.random() * 10000);
         //const filename = `participant_${participant_id}.csv`;
 
-        // Initial welcome screen
+        // -- DO THE CONSENT AND DEMO STUFF -- //
         // Initial welcome screen
         var initial_screen = {
             type: jsPsychHtmlButtonResponse,
-            stimulus: 'Welcome to the experiment!' +
-                '<p>[At the bottom of this screen, you will see a button that says "Begin Experiment".]' +
-                '<p>[Click the button to begin the experiment.]</p>',
+            stimulus: 'Welcome to our experiment!' +
+                '<p> This experiment involves two parts: demographic information, followed by the experimental task.' +
+                '<p>At the bottom of this screen, you will see a button that says "Begin Experiment".' +
+                '<br>Please only click that button when you are ready to complete the 30 minute experiment in one sitting.</p>' +
+                '<p> Once you click that button, it will not be possible to restart the experiment.',
             choices: ['Begin Experiment']
         }
         timeline.push(initial_screen);
-        let preload_trial = {
-            type: jsPsychPreload
-        }
-        timeline.push(preload_trial);
 
         timeline.push({
             type: jsPsychFullscreen,
@@ -146,48 +221,206 @@
         })
 
 
-        //Instructions for the experiment
+        /*
+        //Consent signing - SONA
+        var consentSign = {
+            type: jsPsychSurveyMultiSelect,
+            questions: [
+                {
+                    prompt:
+                        "  <strong>UNIVERSITY OF WISCONSIN-MADISON</strong>" +
+                        "  <br><strong>Research Participant Information and Consent Form</strong>" +
+                        " <br><br><strong>Title of the Study:</strong> Investigating how observers perceive, interpret, and evaluate visual features in 2D scenes and 3D environments" +
+                        " <br><br><strong>Principal Investigator:</strong> Karen B. Schloss (phone: 608-316-4495) (email: kschloss@wisc.edu)" +
+                        "  <br><br><strong><u>DESCRIPTION OF THE RESEARCH</u></strong>" +
+                        "  <br>You are invited to participate in a research study about how visual features influence the ability to perceive, interpret, navigate, and remember information in visual displays" +
+                        "  <br><br>You have been asked to participate because you saw a description of the study and signed up to be a participant." +
+                        "  <br><br>The purpose of the research is to understand principles by which people perceive, evaluate and interpret visual information (e.g., the meaning of parts of a scientific diagram)." +
+                        "  <br><br>This study will include adults from UW-Madison and nearby areas who volunteer to participate." +
+                        "  <br><br>The research will be conducted online, with no requirement to appear in person." +
+                        "  <br><br><strong><u>WHAT WILL MY PARTICIPATION INVOLVE?</u></strong>" +
+                        "  <br>If you decide to participate in this research you will be presented with visual displays containing images and/or text and will be asked to make judgments about them. For example, you may see shapes and be asked how round they appear or view a graph with a legend and interpret information about the data in the graph." +
+                        "  <br><br>You will be asked to respond by making button presses on a keyboard/mouse. You may be asked to complete questionnaires about your expertise or educational level in a given domain (e.g., neuroscience) and questionnaires about what sorts of things you like/dislike. Finally, you may be asked to respond to questions about your experience during the experiment (e.g., how much you enjoyed the task)." +
+                        "  <br><br>You will be asked to complete 2-6 surveys or tasks." +
+                        "  <br><br>Your participation will last approximately 30-60 minutes per session (as specified when you signed up to participate) and will require 1 session (30 to 60 min total)." +
+                        "  <br><br><strong><u>ARE THERE ANY RISKS TO ME?</u></strong>" +
+                        "  <br>We don't anticipate any risks to you from participating in this study." +
+                        "  <br><br><strong><u>ARE THERE ANY BENEFITS TO ME?</u></strong>" +
+                        "  <br>There are no direct benefits for participating in this study." +
+                        "  <br><br><strong><u>WILL I BE COMPENSATED FOR MY PARTICIPATION?</u></strong>" +
+                        "  <br>Consistent with PSY 202/210/225 policies, you will receive 1 extra credit point/30 minutes of study participation. At the end of the semester, those extra credit points are converted such that 1 point of extra credit = 0.33% added directly to your grade at the end of term. Consult your class syllabus for additional details regarding the application of extra credit points to your final grade." +
+                        "  <br><br><strong><u>HOW WILL MY CONFIDENTIALITY BE PROTECTED?</u></strong>" +
+                        "  <br>While there will probably be publications as a result of this study, your name will not be used. Typically, group characteristics will be published, but datasets with individual responses may also be shared. In such cases, the data will not be linked to your name or other identifiable information." +
+                        "  <br><br><strong><u>WHOM SHOULD I CONTACT IF I HAVE QUESTIONS?</u></strong>" +
+                        "  <br>You may ask any questions about the research at any time. If you have questions about the research you can contact the Principal Investigator Karen B. Schloss at 608-316-4495." +
+                        "  <br><br>If you are not satisfied with response of research team, have more questions, or want to talk with someone about your rights as a research participant, you should contact the Education and Social/Behavioral Science IRB Office at 608-263-2320." +
+                        "  <br><br>Your participation is completely voluntary. If you decide not to participate or to withdraw from the study you may do so without penalty." +
+                        "  <br><br>By clicking the box below, you confirm that you have read this consent form, had an opportunity to ask any questions about your participation in this research and voluntarily consent to participate. You may print a copy of this form for your records." +
+                        "  <br><br>Please click the box below next to the text 'I consent' to give your informed consent to participate. " +
+                        "   </p>",
+                    options: ["<strong>I consent</strong>"],
+                    horizontal: false,
+                    required: true,
+                    name: 'Consent'
+                },
+            ],
+            button_label: "Start Experiment",
+        };
+        timeline.push(consentSign);*/
+
+
+
+
+        //Consent signing - PROLIFIC 
+        var consentSign = {
+            type: jsPsychSurveyMultiSelect,
+            questions: [
+                {
+                    prompt:
+                        "  <strong>UNIVERSITY OF WISCONSIN-MADISON</strong>" +
+                        "  <br><strong>Research Participant Information and Consent Form</strong>" +
+                        " <br><br><strong>Title of the Study:</strong> Investigating how observers perceive, interpret, and evaluate visual features in 2D scenes and 3D environments" +
+                        " <br><br><strong>Principal Investigator:</strong> Karen B. Schloss (phone: 608-316-4495) (email: kschloss@wisc.edu)" +
+                        "  <br><br><strong><u>DESCRIPTION OF THE RESEARCH</u></strong>" +
+                        "  <br>You are invited to participate in a research study about how visual features influence the ability to perceive, interpret, navigate, and remember information in visual displays" +
+                        "  <br><br>You have been asked to participate because you selected this study through the Prolific platform." +
+                        "  <br><br>The purpose of the research is to understand principles by which people perceive, evaluate and interpret visual information (e.g., the meaning of parts of a scientific diagram)." +
+                        "  <br><br>This study will include adults (at least 18 yrs) from those who participate in Prolific studies." +
+                        "  <br><br>The research will be conducted on the electronic device that you are using." +
+                        "  <br><br><strong><u>WHAT WILL MY PARTICIPATION INVOLVE?</u></strong>" +
+                        "  <br>If you decide to participate in this research you will be presented with visual displays containing images and/or text and will be asked to make judgments about them. For example, you may see shapes and be asked how round they appear or view a graph with a legend and interpret information about the data in the graph." +
+                        "  <br><br>You will be asked to respond by making button presses on a keyboard/mouse. You may be asked to complete questionnaires about your expertise or educational level in a given domain (e.g., neuroscience) and questionnaires about what sorts of things you like/dislike. Finally, you may be asked to respond to questions about your experience during the experiment (e.g., how much you enjoyed the task)." +
+                        "  <br><br>You will be asked to complete 2-6 surveys or tasks." +
+                        "  <br><br>Your participation will last approximately 5 min - 60 min per session and will require 1 session." +
+                        "  <br><br><strong><u>ARE THERE ANY RISKS TO ME?</u></strong>" +
+                        "  <br>We don't anticipate any risks to you from participating in this study." +
+                        "  <br><br><strong><u>ARE THERE ANY BENEFITS TO ME?</u></strong>" +
+                        "  <br>We don't expect any direct benefits to you from participation in this study." +
+                        "  <br><br><strong><u>WILL I BE COMPENSATED FOR MY PARTICIPATION?</u></strong>" +
+                        "  <br>The amount of compensation depends on the length of the task, based on a rate of $10 per hour. The compensation amount for this study, as specified in the study description, was pre-determined based on the amount of time it took previous participants to do similar tasks." +
+                        "  <br>If you do withdraw prior to the end of the study, you will receive no compensation." +
+                        "  <br><br><strong><u>HOW WILL MY CONFIDENTIALITY BE PROTECTED?</u></strong>" +
+                        "  <br>Participant information will remain confidential. Neither your name or any other identifiable information will be recorded. Typically, group characteristics will be published, but datasets with individual responses may also be shared. In such cases, the data will not be linked to your name or other identifiable information." +
+                        "  <br><br><strong><u>WHOM SHOULD I CONTACT IF I HAVE QUESTIONS?</u></strong>" +
+                        "  <br>You may ask any questions about the research at any time. If you have questions about the research you can contact the Principal Investigator Karen B. Schloss at 608-316-4495." +
+                        "  <br><br>If you are not satisfied with response of research team, have more questions, or want to talk with someone about your rights as a research participant, you should contact the Education and Social/Behavioral Science IRB Office at 608-263-2320." +
+                        "  <br><br>Your participation is completely voluntary. If you decide not to participate or to withdraw from the study you may do so without penalty." +
+                        "  <br><br>By clicking the box below, you confirm that you have read this consent form, had an opportunity to ask any questions about your participation in this research and voluntarily consent to participate. You may print a copy of this form for your records." +
+                        "  <br><br>Please click the box below next to the text 'I consent' to give your informed consent to participate. " +
+                        "   </p>",
+                    options: ["<strong>I consent</strong>"],
+                    horizontal: false,
+                    required: true,
+                    name: 'Consent'
+                },
+            ],
+            button_label: "Start Experiment",
+        };
+        timeline.push(consentSign);
+
+        // Demographic questions
+        var age_lang_demo = {
+            type: jsPsychSurveyText,
+            questions: [
+                { prompt: "Age", name: 'Age', rows: "1", columns: "3", required: true, },
+                { prompt: "Gender", name: 'Gender', rows: "1", columns: "15", required: true, },
+                { prompt: "Race/ethnicity", name: 'Race/ethnicity', rows: "1", columns: "30", required: true, },
+                { prompt: "List all languages you know", name: "Languages", rows: "6", columns: "60", required: true, }
+            ],
+            preamble: "Please answer the following questions.",
+            button_label: "Done",
+            randomize_question_order: false
+        }
+        timeline.push(age_lang_demo);
+
+        //consent and demo Completion
+        var demo_completion = {
+            type: jsPsychHtmlButtonResponse,
+            stimulus: "<p>Great job!</p> You have completed the consent process and answered the demographic questions." +
+                "<p> Click the button to continue to the experimental task. </p>",
+            choices: ['Continue']
+        };
+
+        timeline.push(demo_completion);
+
+        // -- BEGIN THE EXPERIMENT -- //
+        //instructions with the fake experiment trial built in
         var instructions = {
             type: jsPsychHtmlButtonResponse,
             stimulus: `
-                <div style=text-align:left;>
-                <p>[Experimenter - Find and layout the 8 textures for this session: <b>${texture_list[0]}</b>, <b>${texture_list[1]}</b>, <b>${texture_list[2]}</b>, <b>${texture_list[3]}</b>, <b>${texture_list[4]}</b>, <b>${texture_list[5]}</b> and place the sample textures in the tray: <b>S53</b> LEFT, <b>F102</b> RIGHT. Set the bar heights in the sample tray to the top wide peg hole.]</p>
-                <p>In this experiment you will be asked to imagine you are interpreting bar charts representing data about the concepts, <b>${concept_list[0]}</b> and <b>${concept_list[1]}</b>.</p>
-                <p>The bar chart will be presented in the box in front of you so that you won't be able to see it, but you can touch it. There is an example bar chart in the box now. I will now instruct you on how to explore the bar chart with your hand.</p> 
-                <p>To start please put your hand into the box under the curtain near the front of the box. Now, slowly move your pointer finger forward until you find the starting dot. [Experimenter: instruct to help them find the starting dot]. </p> 
-                <p>Now please slide your finger a little further forward to feel the base of the chart. Then please slide your finger further forward to feel the the ridge. This represents the x-axis of the chart.</p> 
-                <p>Now, please slide your finger to the left along the x-axis until you feel the end and then slide your finger up to feel the y-axis. Good.</p> 
-                <p>Now please slide your finger back down along the y-axis and toward you to find the dot where we started.</p> 
-                <p>Next, I will instruct you to explore the two bars in the bar chart. Slide your finger toward the x-axis and keep going forward and slightly to the left to feel the bar on the left. Now, please slide your finger to the right to feel the bar on the right.</p> 
-                <p>On each trial I will say a concept outloud. This is the target concept to judge on that trial, either: <b>${concept_list[0]}</b> or <b>${concept_list[1]}</b>.</p> 
-                <p>Your task is to report which bar you think represents the target concept, either <b>${concept_list[0]}</b> or <b>${concept_list[1]}</b>.</p> 
-                <p>Please use your pointer finger to feel each bar and then report which bar you think represents the target concept.</p>
-                <p>If you think the LEFT bar represents the target concept, say "LEFT" outloud and tap the left bar twice with your finger. Please try that now.</p> 
-                <p>If you think the RIGHT bar represents the target concept, say "RIGHT" outloud and tap the right bar twice with your finger. Please try that now.</p>
-                <p>Please use your intuition about which bar represents the target concept.</p>  
-                <p>After you respond, you may take your hand out of the box for a brief break while I prepare the next trial.</p> 
-                <p>During the experiment trials, we will ask you to wear headphones that play sounds similar to the sound of rain in a forest. The reason is so that you do not hear the sound of your fingers moving across the textures. Please put the headphones on now.</p>
-                <p>[Experimenter: Confirm the participants can hear the noise.]</p>
-                <p>I will now say each concept word to confirm you can still hear the words through the noise. Please repeat each word after I say it: <b>${concept_list[0]}</b> and <b>${concept_list[1]}</b></p>
-                <p>The experiment will take about 40 minutes, and there will be 4 blocks of trials. You will be notified when you have completed each block and you may take breaks when you need to. Do you have any questions?</p>
-                <p>Great! Now we are ready to start the trials. Remember the concepts are <b>${concept_list[0]}</b> and <b>${concept_list[1]}</b>.
-                <p>[Experimenter: Press 'Continue' when you are ready to begin.]<br></p> 
-                </div>
-                `,
+                <div style="text-align:left; max-width:1400px; margin:0 auto;">
+                    <p>In this experiment you will see a series of bar charts containing 4 bars each, like the one below.</p>
+                    <p>A set of concept labels will appear above each chart (Concept A, Concept B, Concept C, Concept D as seen below). 
+                        To respond in each trial, please use your mouse to drag and drop each concept into the dashed slot below the bar you think best represents it.</p>
+
+                    <div style="text-align:center; margin:10px auto;">
+
+                        <!-- Concept bank -->
+                        <div style="
+                            background:#808080; padding:8px;
+                            display:inline-block; border:1px dashed #999;
+                            margin-bottom:10px;
+                        ">
+                            ${['Concept A', 'Concept B', 'Concept C', 'Concept D'].map(c => `
+                                <div style="
+                                    color:black; display:block; width:100px; height:36px;
+                                    background:#ccc; border:1px solid black;
+                                    line-height:36px; font-size:14px;
+                                    text-align:center; margin:4px auto;
+                                ">${c}</div>
+                            `).join('')}
+                        </div>
+                        <br>
+
+                        <!-- Chart and slots -->
+                        <div style="display:inline-block; text-align:center;">
+
+                            <div style="
+                                display:inline-flex; align-items:flex-end;
+                                background:#808080; padding:10px 16px 0 16px;
+                                border-left:2px solid #333; border-bottom:2px solid #333;
+                            ">
+                                ${[160, 200, 140, 180].map((h, i) => `
+                                    <div style="margin:0 6px;">
+                                        <div style="
+                                            width:70px; height:${h}px;
+                                            background:#808080;
+                                            border:2px solid #333; box-sizing:border-box;
+                                        "></div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div style="display:flex; justify-content:center; margin-top:10px;">
+                                ${[0, 1, 2, 3].map(() => `
+                                    <div style="margin:0 6px;">
+                                        <div style="
+                                            width:70px; height:44px; background:#808080;
+                                            border:2px dashed #aaa; line-height:44px;
+                                            text-align:center; box-sizing:border-box;
+                                            font-size:13px; color:#aaa;
+                                        ">____</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>If you would like to start a trial over, you may click the <b>Reset labels</b> button. Once you are finished with your responses, please click the <b>Submit</b> button to submit your answers and proceed to the next trial.
+                        Each bar must have at least once concept underneath it in order to move on to the next trial.</p>
+                    <p>After you respond there will be a short pause, then the next trial will begin. The experiment will take about 30 minutes and there will be 8 blocks of trials.</p>
+                    <p>Please press <b>Continue</b> to try a practice trial.</p>
+                </div>`,
             choices: ['Continue']
         };
         timeline.push(instructions);
 
-
+        /*
         // heights
         var heights = {
-            "short": [4, 4],
-            "tall": [7, 7]
+            "short": [200, 200],
+            "tall": [250, 250]
         };
-
-        //define jitter in experiment, not plugin
-        var jitter = 0;
-
 
         //all ordered texture pairs (no repeats)
         function getTexturePairs(textures) {
@@ -199,7 +432,7 @@
                     }
                 }
             }
-            return pairs; // e.g., [ [red, blue], [blue, red], ... ]
+            return pairs;
         }
 
         //all height pairs (no repeats/duplicates)
@@ -215,14 +448,17 @@
             }
             return pairs;
         }
+        */
 
-        var texture_pairs = getTexturePairs(texture_list);
-        var height_pairs = getHeightPairs(heights);
+        //var texture_pairs = getTexturePairs(texture_list);
+        //var height_pairs = getHeightPairs(heights);
 
+        /*
         // Function to randomly pick an element from array
         function sample(arr) {
             return arr[Math.floor(Math.random() * arr.length)];
         }
+        */
 
         // Number of trials
         //var n_trials = 5;
@@ -233,40 +469,18 @@
         // Shuffle the concept-side combos
         //concept_side_combos = jsPsych.randomization.shuffle(concept_side_combos);
 
+        /*
         // Create trial
         var trials = [];
         concept_list.forEach(function (concept) {
             texture_pairs.forEach(function (texture_pairs) {
                 height_pairs.forEach(function (height_pairs) {
-
-                    //original heights
-                    var left_bar_height = heights[height_pairs[0]];
-                    var right_bar_height = heights[height_pairs[1]];
-
-                    //jitter calculation
-                    var left_jitter = Math.round((Math.random() * 2 - 1) * jitter);
-                    var right_jitter = Math.round((Math.random() * 2 - 1) * jitter);
-
-                    //final height
-                    var final_left = left_bar_height[0] + left_jitter;
-                    var final_right = right_bar_height[0] + right_jitter;
-
                     trials.push({
                         prompt: concept,
-                        left_texture: texture_pairs[0],
-                        right_texture: texture_pairs[1],
-
-                        // Original height condition
-                        left_bar_height: left_bar_height,
-                        right_bar_height: right_bar_height,
-
-                        // Jitter
-                        left_jitter: left_jitter,
-                        right_jitter: right_jitter,
-
-                        // Actual height used
-                        final_left: final_left,
-                        final_right: final_right
+                        left_image: texture_pairs[0],
+                        right_image: texture_pairs[1],
+                        left_bar_height: heights[height_pairs[0]],
+                        right_bar_height: heights[height_pairs[1]]
                     });
                 });
             });
@@ -274,78 +488,121 @@
         console.log(trials[0]);
         console.log(trials.length);
         console.log(trials);
-
+        
         var assign_trial = {
-            type: jsPsychTextureBarChoice,
+            type: jsPsychBarImageChoice,
             prompt: jsPsych.timelineVariable('prompt'),
-            left_height: jsPsych.timelineVariable('final_left'),
-            right_height: jsPsych.timelineVariable('final_right'),
-            left_texture: jsPsych.timelineVariable('left_texture'),
-            right_texture: jsPsych.timelineVariable('right_texture'),
-            next_trial: jsPsych.timelineVariable('next_trial'),
+            left_height_range: jsPsych.timelineVariable('left_bar_height'),
+            right_height_range: jsPsych.timelineVariable('right_bar_height'),
+            left_image: jsPsych.timelineVariable('left_image'),
+            right_image: jsPsych.timelineVariable('right_image'),
+            jitter: 5,
             bg_color: "rgb(128,128,128)",
             choices: ['arrowleft', 'arrowright'],
-            response_ends_trial: true,
-
-            on_finish: function (data) {
-                console.log("Completed trial:", data);
-            }
+            response_ends_trial: true
         };
+        */
+
+        var practice_trial = {
+            type: jsPsychAssignmentInferenceColorZH,
+            bar_images: ['img/triangle.png', 'img/square.png', 'img/circle.png', 'img/star.png'],
+            concepts: jsPsych.randomization.shuffle(["square", "circle", "triangle", "star"]),
+            bar_width: 80,
+            bg_color: "rgb(128,128,128)",
+            prompt: "Drag each concept to the bar you think best represents it.",
+        };
+
+        timeline.push(practice_trial);
+
+        practice_end = {
+            type: jsPsychHtmlButtonResponse,
+            stimulus: "<p>Great job! You have completed the practice trial.</p>" +
+                "<p>Click the button to continue to the main experiment.</p>",
+            choices: ['Continue']
+        };
+
+        timeline.push(practice_end);
+
 
         var iti = {
             type: jsPsychHtmlKeyboardResponse,
-            stimulus: '<div style="font-size: 40px;">+</div>',   // blank screen
-            choices: "NO_KEYS",  // no responses allowed
+            stimulus: '<div style="font-size: 40px;"></div>',
+            choices: "NO_KEYS",
             trial_duration: 500
         };
 
-        // Shuffle ALL trials once
-        let shuffledTrials = jsPsych.randomization.shuffle([...trials]);
+        var assign_trial = {
+            type: jsPsychAssignmentInferenceColorZH,
+            bar_images: jsPsych.timelineVariable('bar_images'),
+            concepts: jsPsych.timelineVariable('concepts'),
+            bar_width: 80,
+            bg_color: "rgb(128,128,128)",
+            prompt: "Drag each concept to the bar you think best represents it.",
+        };
 
-        // Split the shuffled trials into 4 blocks
-        let blockSize = Math.ceil(shuffledTrials.length / 4);
+        // -- LATIN SQUARE --
+        //4 textures × 4 bar positions across 8 blocks
+        //blocks 1-4 are the forward, blocks 5-8 are the reversed
+        //each condition (14 total) appears once per block = 14 trials/block so 112 trials
 
-        let blocks = [
-            shuffledTrials.slice(0, blockSize),
-            shuffledTrials.slice(blockSize, blockSize * 2),
-            shuffledTrials.slice(blockSize * 2, blockSize * 3),
-            shuffledTrials.slice(blockSize * 3)
+        //the rows is the bar positions (1-4), the columns is the blocks (1-8)
+        const latinSquare = [
+            [0, 1, 2, 3, 3, 2, 1, 0],
+            [1, 2, 3, 0, 2, 1, 0, 3],
+            [2, 3, 0, 1, 1, 0, 3, 2],
+            [3, 0, 1, 2, 0, 3, 2, 1],
         ];
 
-        // Give every trial a reference to the next trial
-        blocks.forEach(block => {
-            for (let i = 0; i < block.length; i++) {
-                block[i].next_trial = block[i + 1] || null;
-            }
-        });
+        const totalBlocks = 8;
 
-        const totalBlocks = blocks.length;
+        //shuffle all the 14 conditions once 
+        //const all_conditions = jsPsych.randomization.shuffle(Object.keys(concept_cond));
 
-        // Add each block to the timeline
-        blocks.forEach((block, i) => {
-            // Add the trials in this block
-            timeline.push({
-                timeline: [iti, assign_trial],
-                timeline_variables: block.map(t => ({ ...t }))
-                //randomize_order: true
+        //sets conditions but I don't need to shuffle them because they are randomized in the blocks later using latin square
+        const all_conditions = Object.keys(concept_cond);
+
+        for (let blockIndex = 0; blockIndex < totalBlocks; blockIndex++) {
+
+            //conditions are shuffled so order is random within each block
+            let blockTrials = jsPsych.randomization.shuffle(all_conditions).map(condition_num => {
+
+                const texture_list = texture_cond[condition_num];
+                const concept_list = jsPsych.randomization.shuffle([...concept_cond[condition_num]]);
+
+                //assigns textures to the bar positions using the latin square for whatever block it is
+                const bar_images = [
+                    texture_list[latinSquare[0][blockIndex]],
+                    texture_list[latinSquare[1][blockIndex]],
+                    texture_list[latinSquare[2][blockIndex]],
+                    texture_list[latinSquare[3][blockIndex]],
+                ];
+
+                //shuffles the heights [200,225,250,275] with + or - 5px jitter
+                const bar_heights = jsPsych.randomization.shuffle([175, 200, 225, 250])
+                    .map(h => h + Math.floor(Math.random() * 11) - 5);
+
+                return { bar_images, concepts: concept_list, bar_heights, condition_num };
             });
 
-            // Add a break after every block EXCEPT the last one
-            if (i < totalBlocks - 1) {
+            //pushes whatever block its on's trials to timeline
+            timeline.push({
+                timeline: [iti, assign_trial],
+                timeline_variables: blockTrials,
+                randomize_order: false  //cause its already shuffled above??
+            });
+
+            //updates the participant on what block they are on
+            if (blockIndex < totalBlocks - 1) {
                 timeline.push({
                     type: jsPsychHtmlButtonResponse,
-                    stimulus: `
-                <p>You have completed block ${i + 1} of ${totalBlocks}.</p>
-                <p>Please take a short break if needed. If you would like a break from the headphones you may take them off during this break.</p>
-                <p>[Experimenter: When you are ready to begin have the participant put the headphones back on and check they can hear the noise. Click continue to start the trials again]</p>
-            `,
+                    stimulus: `<p>You have completed block ${blockIndex + 1} of ${totalBlocks}.</p>
+                            <p>Click below when you are ready to continue.</p>`,
                     choices: ['Continue']
                 });
             }
-        });
+        }
 
-
-        // Compute total number of assign trials added to the timeline and log it
+        //get total number of assign trials added to the timeline and log it
         let totalAssignTrials = 0;
         for (let i = 0; i < timeline.length; i++) {
             if (timeline[i].timeline_variables && Array.isArray(timeline[i].timeline_variables)) {
@@ -353,49 +610,56 @@
             }
         }
 
-
-        console.log("Total assign trials in experiment:", totalAssignTrials);
-
         console.log("Participant ID:", participant_id);
-        console.log("Assigned condition number:", condition_num);
-        console.log("Assigned concepts:", concept_list);
 
-        // osf = jUWywKNYnBTs
-        // zenodo = tDCzKzmAL4CJ
-
-        //save the data
-        const save_data = {
-            type: jsPsychPipe,
-            action: "save",
-            experiment_id: "tDCzKzmAL4CJ",
-            filename: filename,
-            wait_message: "Please wait while the next page loads.",
-            data_string: () => jsPsych.data.get().csv()
-        };
-        timeline.push(save_data);
-
-        var debrief_script = {
-            type: jsPsychHtmlKeyboardResponse,
-            stimulus: '<div style="width:800px">Great job! You have finished the experiment.' +
-                '<p>Our lab is generally interested in understanding how we can use touch to communicate about data, such as data found in weather maps of even journal articles about psychology research.</p>' +
-                '<p>This knowledge may contribute to the design of data “tactilizations” to make data more accessible for those who are visually impaired and to make touch systems easier to use for sighted observers, like navigation systems in cars.</p>' +
-                '<p>The goal of this experiment is to investigate what factors influence the way people interpret the meanings of textures. In a series of trials, you indicated which textured bars best correspond to concepts from a given list.</p>' +
-                '<p>You judged a subset of textures and concepts, and other participant will judge others.</p>' +
-                '<p>We hope to use this data to inform how we can use touch to facilitate commnication.</p>' +
-                '<p>Do you have any questions?</p>' +
-                '<p>Credit for your participation will appear on SONA in the next few days.</p>' +
-                '<p>Thank you for participating! We appreciate your time and effort in completing the study.</p>' +
-                '<p>[Experimenter: You may press the "esc" key to end the experiment and exit full screen.]</p>' +
-                '</div>',
-            choices: ['Escape']
-        }
-        timeline.push(debrief_script);
+        console.log("Total number of trials:", totalAssignTrials);
 
         //Exit fullscreen
         timeline.push({
             type: jsPsychFullscreen,
             fullscreen_mode: false
         })
+
+        //save the data
+        const save_data = {
+            type: jsPsychPipe,
+            action: "save",
+            experiment_id: "7qqOqCG00Cpr",
+            filename: filename,
+            wait_message: "Please wait while the next page loads.",
+            data_string: () => jsPsych.data.get().csv()
+        };
+        timeline.push(save_data);
+
+
+        /*
+        // Debrief - SONA
+        var debrief_script = {
+            type: jsPsychHtmlKeyboardResponse,
+            stimulus: '<div style="width:800px">Great job! You have finished the experiment.' +
+                '<p>The goal of this experiment is to investigate what factors influence the way people interpret the meanings of textures. In a series of trials, you indicated which textured bars best correspond to concepts from a given list.</p>' +
+                '<p>We are interested in understanding how the textures used in the bars affect which concepts people assign to each bar.</p>' +
+                '<p>Thank you for participating! Your credit will be updated on Sona within a few days.</p>' +
+                '<p>You may press the "esc" key to end the experiment and exit full screen.</p>' +
+                '</div>',
+            choices: ['NO_KEYS']
+        }
+        timeline.push(debrief_script);*/
+
+        // Debrief - PROLIFIC
+        var debrief_script = {
+            type: jsPsychHtmlKeyboardResponse,
+            stimulus: '<div style="width:800px">Great job! You have finished the experiment.' +
+                '<p>The goal of this experiment is to investigate what factors influence the way people interpret the meanings of textures. In a series of trials, you indicated which textured bars best correspond to concepts from a given list.</p>' +
+                '<p>We are interested in understanding how the textures used in the bars affect which concepts people assign to each bar.</p>' +
+                '<p>Thank you for participating! We appreciate your time and effort in completing the study.</p>' +
+                '<p>Please copy and paste the completion code in Prolific to confirm that you have completed the study.</p>' +
+                '<p>The completion code is: <strong>CLFPJM19</strong> </p>' +
+                '<p>You may press the "esc" key to end the experiment and exit full screen.</p>' +
+                '</div>',
+            choices: ['NO_KEYS']
+        }
+        timeline.push(debrief_script);
 
         console.log("Timeline contents:", timeline);
 

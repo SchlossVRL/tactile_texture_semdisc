@@ -17,7 +17,7 @@
     <script src="https://unpkg.com/@jspsych/plugin-image-keyboard-response@1.1.3"></script>
     <script src="https://unpkg.com/@jspsych/plugin-preload@1.1.3"></script>
     <script src="https://unpkg.com/@jspsych-contrib/plugin-pipe"></script>
-    <script src="jsPsych/assignment-inference_colorZH.js"></script>
+    <script src="jsPsych/assignment-inference_match_tactileAC.js"></script>
 
 
     <link href="jsPsych/jspsychMAS.css" rel="stylesheet" type="text/css">
@@ -207,12 +207,13 @@
         };
         timeline.push(instructions);
 
-        
+
         var practice_trial = {
-            type: jsPsychAssignmentInferenceColorZH,
-            bar_images: ['img/triangle.png', 'img/square.png', 'img/circle.png', 'img/star.png'],
+            type: jsPsychAssignmentInferenceMatchTactile,
+            bar_labels: ['triangle', 'square', 'circle', 'star'],
             concepts: jsPsych.randomization.shuffle(["square", "circle", "triangle", "star"]),
-            bar_width: 80,
+            bar_heights: jsPsych.randomization.shuffle([7, 6, 5, 4]),
+            next_trial: null,
             bg_color: "rgb(128,128,128)",
             prompt: "Drag each concept to the bar you think best represents it.",
         };
@@ -237,10 +238,11 @@
         };
 
         var assign_trial = {
-            type: jsPsychAssignmentInferenceColorZH,
-            bar_images: jsPsych.timelineVariable('bar_images'),
+            type: jsPsychAssignmentInferenceMatchTactile,
+            bar_labels: jsPsych.timelineVariable('bar_labels'),
             concepts: jsPsych.timelineVariable('concepts'),
-            bar_width: 80,
+            bar_heights: jsPsych.timelineVariable('bar_heights'),
+            next_trial: jsPsych.timelineVariable('next_trial'),
             bg_color: "rgb(128,128,128)",
             prompt: "Drag each concept to the bar you think best represents it.",
         };
@@ -275,7 +277,7 @@
                 const concept_list = jsPsych.randomization.shuffle([...concept_cond[condition_num]]);
 
                 //assigns textures to the bar positions using the latin square for whatever block it is
-                const bar_images = [
+                const bar_labels = [
                     texture_list[latinSquare[0][blockIndex]],
                     texture_list[latinSquare[1][blockIndex]],
                     texture_list[latinSquare[2][blockIndex]],
@@ -283,10 +285,21 @@
                 ];
 
                 //shuffles the heights [200,225,250,275] with + or - 5px jitter
-                const bar_heights = jsPsych.randomization.shuffle([175, 200, 225, 250])
-                    .map(h => h + Math.floor(Math.random() * 11) - 5);
+                const bar_heights = jsPsych.randomization.shuffle([7, 6, 5, 4]);
 
-                return { bar_images, concepts: concept_list, bar_heights, condition_num };
+                return { bar_labels, concepts: concept_list, bar_heights, condition_num };
+            });
+
+            blockTrials.forEach((currentTrial, index) => {
+                const upcomingTrial = blockTrials[index + 1];
+
+                currentTrial.next_trial = upcomingTrial
+                    ? {
+                        prompt: "",
+                        bar_labels: upcomingTrial.bar_labels,
+                        bar_heights: upcomingTrial.bar_heights,
+                    }
+                    : null;
             });
 
             //pushes whatever block its on's trials to timeline
